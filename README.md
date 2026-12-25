@@ -1,50 +1,33 @@
-# React + TypeScript + Vite
+# Elite Cars
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Web app for a car rental service. Customers find a car and book it by date, and admins manage vehicles, bookings and users.
 
-Currently, two official plugins are available:
+Built with React 18, TypeScript, Vite, Mantine, Tailwind CSS, React Hook Form and Zod. The API is [elite-cars-backend](https://github.com/Jeddy2023/elite-cars-backend).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## What it does
 
-## Expanding the ESLint configuration
+- **Browse:** vehicle search, with the search kept in the URL, and a details page for each car
+- **Book:** choose pickup, drop-off and dates
+- **Customer dashboard:** view and cancel bookings, and edit your profile
+- **Admin dashboard:** add, edit and delete vehicles, update booking status, and view users
+- **Light and dark themes**, remembered between visits
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+## Structure
 
-- Configure the top-level `parserOptions` property like this:
-
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```
+src/
+  api/          Axios client, which attaches the access token
+  components/   admin, user, landing, features, common, layout
+  hooks/        user and theme context
+  pages/        landing, listing, vehicle details, sign-up
+  utils/        Zod schemas, types, protected route
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+## Run it
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
-
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
+```bash
+npm install
+npm run dev
 ```
+
+The API address is set in `src/api/axios.ts`. To use a local backend, change `baseURL` to `http://127.0.0.1:8000/api/v1`.
